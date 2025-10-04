@@ -1,53 +1,96 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Watch Ad - Demo</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch Ad | BDT Earn</title>
   <style>
-    body{font-family:Arial,Helvetica,sans-serif;background:#0d1117;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;flex-direction:column}
-    .card{background:#0f1720;padding:24px;border-radius:12px;text-align:center;max-width:420px;width:90%}
-    #timer{font-size:32px;margin-top:8px}
-    button{margin-top:16px;padding:10px 16px;border-radius:8px;border:none;background:#00aaff;color:#000;font-weight:700;cursor:pointer}
-    button:disabled{opacity:0.5;cursor:not-allowed}
-    .ad-img{width:100%;height:220px;background:#222;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#888;font-size:18px}
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #007bff, #6610f2);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+    .container {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      max-width: 400px;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    #timer {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+    .ad-placeholder {
+      background: rgba(255,255,255,0.2);
+      width: 100%;
+      height: 200px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .hidden {
+      display: none;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #28a745;
+      color: white;
+    }
+    button:hover {
+      background: #218838;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>⏳ Please view this ad for 15 seconds</h2>
-    <div class="ad-img">
+  <div class="container">
+    <h1>📢 Sponsored Ad</h1>
+    <div class="ad-placeholder">
       <script src='//libtl.com/sdk.js' data-zone='9973801' data-sdk='show_9973801'></script>
-      <div>
-        <div style="font-weight:700">Demo Still Ad</div>
-        <div style="font-size:12px;margin-top:6px">Replace this area with Monetag script</div>
-      </div>
+      <p>Ad space (Monetag ad will appear here)</p>
     </div>
+    <p>Watch this ad to earn <strong>0.30 BDT</strong></p>
     <div id="timer">15</div>
-    <button id="done" disabled>✅ Done</button>
-    <p style="font-size:12px;margin-top:8px;color:#9aa0a6">After the timer you can click Done and you'll be redirected back to the bot which will credit your balance.</p>
+    <p id="status">⏳ Please wait...</p>
+    <button id="completeBtn" class="hidden">✅ Ad Completed! Return to Telegram</button>
   </div>
 
   <script>
-    // Timer logic (15s)
-    let seconds = 15;
-    const timer = document.getElementById('timer');
-    const done = document.getElementById('done');
+    let countdown = 15;
+    const timer = document.getElementById("timer");
+    const statusText = document.getElementById("status");
+    const completeBtn = document.getElementById("completeBtn");
 
     const interval = setInterval(() => {
-      seconds--;
-      timer.textContent = seconds;
-      if (seconds <= 0) {
+      countdown--;
+      timer.textContent = countdown;
+      if (countdown <= 0) {
         clearInterval(interval);
-        done.disabled = false;
-        done.textContent = "✅ Done — Return to Bot";
+        statusText.textContent = "✅ Ad Completed!";
+        completeBtn.classList.remove("hidden");
       }
     }, 1000);
 
-    done.addEventListener('click', () => {
-      // IMPORTANT: Replace 'YOUR_BOT_USERNAME' with your bot username, e.g. bdtearn_bot
-      // The bot will receive: /start ad_done
-      window.location.href = "https://t.me/monetagearn940_bot?start=ad_done";
+    completeBtn.addEventListener("click", () => {
+      // Redirect user back to Telegram bot
+      window.location.href = "https://t.me/monetagearn940_bot";
     });
   </script>
 </body>
